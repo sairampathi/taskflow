@@ -21,12 +21,17 @@ if (loginForm) {
 
             const data = await response.json();
 
+            const message = document.getElementById("login-message");
+
             if (response.ok) {
                 sessionStorage.setItem("token", data.token);
-                console.log("Login successful. Token stored.");
+                message.textContent = "Login successful!";
+                message.style.color = "green";
+
                 window.location.href = "/index.html";
             } else {
-                console.log("Login error:", data);
+                message.textContent = data.error || "Invalid email or password";
+                message.style.color = "red";
             }
 
         } catch (error) {
@@ -60,7 +65,15 @@ if (registerForm) {
 
             const data = await response.json();
 
-            console.log(data);
+            const message = document.getElementById("register-message");
+
+            if (response.ok) {
+                message.textContent = data.message;
+                message.style.color = "green";
+            } else {
+                message.textContent = data.error || "Registration failed";
+                message.style.color = "red";
+            }
 
         } catch (error) {
             console.error("Registration failed:", error);

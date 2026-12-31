@@ -1,11 +1,10 @@
-
 import os
 import datetime
 from functools import wraps
 import jwt
 import psycopg2
 from dotenv import load_dotenv
-from flask import Flask, request
+from flask import Flask, request, send_from_directory
 from flask_cors import CORS
 from werkzeug.security import generate_password_hash, check_password_hash
 from database import get_connection, get_cursor, init_db
@@ -71,7 +70,7 @@ def validate_task(data):
 
 @app.route("/")
 def home():
-    return "Welcome to TaskFlow!"
+    return send_from_directory(app.static_folder, "index.html")
 
 @app.route("/about")
 def about():
