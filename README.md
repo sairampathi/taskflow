@@ -92,7 +92,7 @@ Protected task endpoints require a valid JWT Bearer token.
 
 ## Live Demo
 
-[Open TaskFlow](https://taskflow-4q6p.onrender.com)
+[Open TaskFlow](https://taskflow-4q6p.onrender.com/)
 
 ## Author
 
